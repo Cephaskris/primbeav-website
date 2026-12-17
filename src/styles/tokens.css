@@ -1,0 +1,37 @@
+:root {
+  /* Extracted exact color tokens from orenza.framer.website */
+  --bg-obsidian: #09090a;
+  --surface-card: #111113;
+  --surface-elevated: #1a1b1e;
+  --border-hairline: #2a2b30;
+  --text-muted: #74777f;
+  --text-body: #a6a9b0;
+  --text-secondary: #d5d6da;
+  --text-near-white: #e9eaec;
+  --text-white: #ffffff;
+  --brand-yellow: #ffbc00;
+  --brand-yellow-hover: #ffd043;
+
+  /* Typography */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Layout */
+  --radius-card: 16px;
+  --radius-pill: 10px;
+  --radius-full: 9999px;
+  --container-max: 1680px;
+  --container-pad: 40px;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --container-pad: 32px;
+  }
+}
+
+@media (max-width: 809px) {
+  :root {
+    --container-pad: 20px;
+  }
+}
