@@ -181,7 +181,7 @@ export const CLIENTS = [
   'RELAXXOO',
   'TOWNAIJA',
   'J BEAUTY',
-  'KINETIK',
+  'FRUITFUL-FIELD',
   'VERVE',
   'NEXA',
   'SOLIS',

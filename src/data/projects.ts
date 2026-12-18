@@ -151,29 +151,33 @@ We are already planning more for small businesses: an Afia hardware kit (coming 
     liveLabel: 'Visit Live Website ↗',
   },
   {
-    slug: 'kinetik-web',
+    slug: 'fruitful-field-hospital',
     number: '05',
-    title: 'Kinetik Studio',
+    title: 'Fruitful-Field Hospital',
     categories: ['Websites', 'Digital Design'],
-    tagLine: 'Website Design · Digital Identity',
+    tagLine: 'Healthcare & Maternity Website · Lagos',
     summary:
-      'A bold, fast-loading website and digital design system built to turn visitors into booked clients.',
-    client: 'Kinetik',
-    year: '2025',
-    sector: 'Services · Web Design · Brand Identity',
-    services: ['Websites', 'Digital Design', 'Visual Identity', 'Copywriting'],
-    coverImage: 'https://framerusercontent.com/images/nXPpvE1reQhxSvBvcIVcSupUWKw.jpg',
-    galleryImages: [
-      'https://framerusercontent.com/images/nXPpvE1reQhxSvBvcIVcSupUWKw.jpg',
-    ],
-    overview:
-      'Kinetik needed a modern web presence that immediately communicated their expertise and made it effortless for prospective clients to get in touch.',
-    challenge:
-      'Their outdated website didn’t reflect the quality of their work and lacked a clear path from browsing to booking.',
-    approach:
-      'We built a sharp, high-contrast digital experience with clear service storytelling, fluid motion, and streamlined inquiry flows.',
-    result:
-      'A polished digital flagship that elevated client trust and doubled qualified website inquiries.',
+      'A calm, modern digital platform for a full-spectrum Lagos hospital—showcasing maternity specialty care, 24/7 emergency departments, Jove’s Academy registration, and instant WhatsApp booking.',
+    client: 'Fruitful-Field Hospital',
+    year: '2026',
+    sector: 'Healthcare & Maternity · Web Design · Lagos',
+    services: ['Website Design & Build', 'Digital Design', 'WhatsApp Booking Flow', 'Content Architecture'],
+    coverImage: '/fruitful-cover.png',
+    galleryImages: ['/fruitful-cover.png', '/fruitful-mobile.png'],
+    overview: `Fruitful-Field Hospital is a modern healthcare and maternity center in Lagos delivering full-spectrum clinical care—from Obstetrics & Gynecology and Medical/Surgical services to 24/7 Emergency Cases, Optometry, Physiotherapy, Dentistry, and Oncology. We designed and built a serene, patient-first web platform that makes care effortless to access:
+
+• Clear clinical navigation across Our Approach, Services, Our Team, and Jove’s Academy registration.
+• Direct WhatsApp appointment and pricing inquiries right from every department card.
+• Warm, editorial teal-and-white visual language built to communicate clinical confidence and comfort.`,
+    challenge: `Patients and expectant mothers searching for medical care online often encounter cluttered, outdated hospital websites that make it hard to see available specialties or book an appointment quickly. Fruitful-Field Hospital needed a clean, trustworthy site that reflected its high clinical standards and connected patients directly to the care team.`,
+    approach: `We designed the experience around clarity, warmth, and immediate action:
+
+• Structured the hero around patient peace of mind (*“Providing the care you deserve”*), highlighting the hospital’s maternity specialty and Jove’s Academy.
+• Organized every department—Obstetrics & Gynecology, Medical/Surgical, 24/7 Emergency, Optometry, Physiotherapy, Dentistry, and Oncology—into scannable cards with instant WhatsApp inquiry buttons.
+• Ensured responsive, fast-loading mobile layouts so families can reach the hospital from any device in seconds.`,
+    result: `A calm, authoritative digital flagship at fruitfulfieldhospital.com.ng/hospital that builds immediate trust with patients and streamlines appointment bookings and Jove’s Academy registrations across desktop and mobile.`,
+    liveUrl: 'https://fruitfulfieldhospital.com.ng/hospital',
+    liveLabel: 'Visit Live Website ↗',
   },
   {
     slug: 'verve-content',
