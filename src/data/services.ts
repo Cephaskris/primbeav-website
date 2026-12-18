@@ -178,8 +178,8 @@ export const TEAM_MEMBERS = [
 
 export const CLIENTS = [
   'AFIAPOS',
-  'RELAXO',
-  'FLOWOPS',
+  'RELAXXOO',
+  'TOWNAIJA',
   'KINETIK',
   'PULSE',
   'VERVE',

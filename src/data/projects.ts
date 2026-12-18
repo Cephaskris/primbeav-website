@@ -86,30 +86,32 @@ We are already planning more for small businesses: an Afia hardware kit (coming 
     result: `A fast, mobile-first dark-mode web app running on Cloudflare Workers that brings together nine massage disciplines (Swedish, Deep Tissue, Sports Recovery, Aromatherapy, Hot Stone, Thai Stretch, Reflexology, Prenatal, and Lymphatic Drainage), live hotel availability, and Paystack-powered Connection Credits—while letting therapists and hotels keep 100% of their rates. See it live at relaxxo-app.cephaskris2023.workers.dev.`,
   },
   {
-    slug: 'flowops-ai',
+    slug: 'townaija',
     number: '03',
-    title: 'FlowOps AI',
-    categories: ['AI Automations', 'Websites'],
-    tagLine: 'AI Automation · Workflow & Lead Systems',
+    title: 'Townaija',
+    categories: ['AI Apps', 'Websites', 'Digital Design'],
+    tagLine: 'On-Demand Towing App & Website · Nigeria',
     summary:
-      'An end-to-end AI automation system that handles client onboarding, lead follow-ups, and weekly reporting automatically.',
-    client: 'FlowOps Group',
+      'Stuck on the road? Name your price and get towed—connecting stranded drivers in Abuja and Lagos with verified tow operators in real time.',
+    client: 'PRIMBEAV Product',
     year: '2026',
-    sector: 'Operations · AI Automation · B2B',
-    services: ['AI Automations', 'Workflow Architecture', 'CRM Integration', 'Web Portal'],
-    coverImage: 'https://framerusercontent.com/images/dEMgXdx1FDh7YTALQCLhUvEECg.jpg',
-    galleryImages: [
-      'https://framerusercontent.com/images/dEMgXdx1FDh7YTALQCLhUvEECg.jpg',
-      'https://framerusercontent.com/images/DHkPWe0WPdaLFapkajOKpHZElI.jpg',
-    ],
-    overview:
-      'FlowOps Group needed to eliminate hours of manual data entry and slow response times across their sales and client service teams.',
-    challenge:
-      'Leads were slipping through the cracks between email, spreadsheets, and messaging apps because every follow-up depended on manual work.',
-    approach:
-      'We connected their tools with custom AI automations that qualify inquiries, send instant personalized responses, and log clean summaries for their team.',
-    result:
-      'Over 15 hours saved per week per team member and dramatically faster response times for every new client inquiry.',
+    sector: 'Mobility & Roadside Assistance · Android & Web · Nigeria',
+    services: ['Android App', 'Web Platform', 'UI/UX Design', 'Fleet Matching & Safety'],
+    coverImage: '/townaija-cover.png',
+    galleryImages: ['/townaija-cover.png', '/townaija-mobile.png'],
+    overview: `Townaija is an on-demand roadside towing platform and Android app built for Nigerian drivers—live in Abuja with Lagos rolling out next. It replaces roadside stress and guesswork with a transparent, direct marketplace:
+
+• Drop a pin where your vehicle is stranded and name your price using an honest distance-based guide.
+• Nearby verified tow operators accept or counter in real time (~2 minute response).
+• Track the truck live on the map, verify with a 4-digit start code, and pay directly upon delivery.`,
+    challenge: `When a car breaks down on a Nigerian highway, drivers are left calling random phone numbers, facing inflated roadside quotes, and waiting hours without knowing if the right truck (wheel-lift vs flatbed) is actually on the way.`,
+    approach: `We designed and built both the Townaija Android app and web experience around speed, fairness, and safety:
+
+• Name-your-price bidding: drivers enter their vehicle location, drop-off, and offer with a transparent Naira guide range.
+• Precision fleet matching: vehicles with locked steering or AWD/4WD are strictly matched with certified flatbed carriers.
+• 4-digit start code & live tracking: drivers watch their assigned operator arrive in real time and only share the start code once they confirm the truck plate and loading.
+• Direct pay-on-delivery via cash or bank transfer with zero hidden middleman fees.`,
+    result: `A sharp, high-contrast web presence and Android app (v1.3.0, with iOS coming soon) hosted on Cloudflare Workers—giving Abuja drivers fast, transparent roadside towing and giving verified tow operators steady, direct jobs. See it live at tow-naija.cephaskris2023.workers.dev.`,
   },
   {
     slug: 'pulse-ads',
