@@ -60,28 +60,30 @@ We are already planning more for small businesses: an Afia hardware kit (coming 
   {
     slug: 'relaxo',
     number: '02',
-    title: 'Relaxo',
-    categories: ['AI Apps', 'Digital Design'],
-    tagLine: 'AI-Powered App · Everyday Wellness & Calm',
+    title: 'Relaxxoo',
+    categories: ['AI Apps', 'Digital Design', 'Websites'],
+    tagLine: 'Wellness & Boutique Stays App · Nigeria',
     summary:
-      'A thoughtfully crafted AI companion app built to help people unwind, reset their focus, and build calmer daily routines.',
+      'A verified platform connecting clients directly with ID-vetted massage therapists and boutique short-stay rooms across Lagos, Abuja, and 36 Nigerian states.',
     client: 'PRIMBEAV Product',
     year: '2026',
-    sector: 'Wellness · AI-Powered App · Lifestyle',
-    services: ['AI App Development', 'Digital Design', 'Experience Strategy', 'Motion'],
-    coverImage: 'https://framerusercontent.com/images/IB19ZTW9QiSJ0dyE3lYjTIUcAg.jpg',
-    galleryImages: [
-      'https://framerusercontent.com/images/IB19ZTW9QiSJ0dyE3lYjTIUcAg.jpg',
-      'https://framerusercontent.com/images/QmizIZc8uvoItm716YlsAbWADdI.jpg',
-    ],
-    overview:
-      'Relaxo is a PRIMBEAV Services original app built around one clear goal: using thoughtful design and gentle AI personalization to help busy people slow down and recharge.',
-    challenge:
-      'Most wellness apps feel cluttered and overwhelming, adding more noise instead of helping users actually feel calm.',
-    approach:
-      'We stripped the experience down to serene typography, distraction-free flows, and adaptive AI sessions that match how a user feels in the moment.',
-    result:
-      'A peaceful, intuitive app experience that makes daily relaxation simple, personal, and genuinely beneficial.',
+    sector: 'Wellness & Hospitality · Web App · Nigeria',
+    services: ['Full-Stack Web App', 'UI/UX Design', 'Paystack Credits System', 'Verification & Privacy'],
+    coverImage: '/relaxxo-cover.png',
+    galleryImages: ['/relaxxo-app.png', '/relaxxo-mobile.png'],
+    overview: `Relaxxoo is a wellness and hospitality platform built for Nigeria—live in Lagos and Abuja and covering all 36 states plus Abuja. It connects people directly with verified massage therapists and boutique short-stay rooms in under two minutes:
+
+• 100% government ID and live selfie vetted massage therapists for home visits or private studios.
+• Vetted boutique hotels and short-stay rooms with live room availability.
+• Direct access with 0% commission cut taken from therapists or hotels.`,
+    challenge: `Finding a trusted massage therapist or a clean, discreet short-stay room in Lagos or Abuja usually meant going through unreliable middleman agencies, dealing with unverified listings, or waiting hours for replies. Meanwhile, independent therapists and boutique hotels lost a large cut of their earnings to intermediaries.`,
+    approach: `We designed and built Relaxxoo around trust, speed, and discretion:
+
+• Human verification: every therapist submits a government ID, live selfie, and real portfolio photos reviewed manually before going live.
+• Location-first discovery: pick your state, scroll neighborhoods (like Ikoyi, Yaba, Lekki, or Maitama), or tap Near Me to see who is online right now.
+• Connection Credits (CC): browsing is free, and users buy non-expiring credits via Paystack to unlock direct chat and WhatsApp in seconds.
+• Privacy by default: inbox messages automatically clear after 48 hours, paired with verified reviews, one-tap reporting, and Relaxxoo Massage School training for therapists.`,
+    result: `A fast, mobile-first dark-mode web app running on Cloudflare Workers that brings together nine massage disciplines (Swedish, Deep Tissue, Sports Recovery, Aromatherapy, Hot Stone, Thai Stretch, Reflexology, Prenatal, and Lymphatic Drainage), live hotel availability, and Paystack-powered Connection Credits—while letting therapists and hotels keep 100% of their rates. See it live at relaxxo-app.cephaskris2023.workers.dev.`,
   },
   {
     slug: 'flowops-ai',

@@ -57,21 +57,21 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     slug: 'relaxo-app',
     number: '01',
-    title: 'Relaxo — AI Wellness & Focus App',
+    title: 'Relaxxoo — Verified Wellness & Stays Platform',
     category: 'Available Apps',
-    badge: 'Available App',
+    badge: 'Live Web App',
     excerpt:
-      'A calm, AI-guided companion app designed to help busy people unwind, reset their focus, and build healthier daily routines.',
-    coverImage: 'https://framerusercontent.com/images/IB19ZTW9QiSJ0dyE3lYjTIUcAg.jpg',
+      'Connects clients directly with 100% ID-verified massage therapists and boutique short-stay rooms across Lagos, Abuja, and 36 Nigerian states.',
+    coverImage: '/relaxxo-cover.png',
     description:
-      'Relaxo combines serene minimal design with adaptive AI sessions tailored to your mood and schedule—helping you decompress and stay centered throughout the day.',
+      'Built by PRIMBEAV Services, Relaxxoo pairs location-first neighborhood discovery with manual ID & selfie verification, Paystack Connection Credits, 48-hour auto-clearing private chat, and zero commission cuts for providers.',
     features: [
-      'Personalized AI calm & focus routines',
-      'Distraction-free minimal interface',
-      'Daily mood check-ins & gentle reminders',
-      'Instant access across mobile & desktop',
+      '100% government ID & live selfie verification flow',
+      '36 States + Abuja neighborhood & Near Me discovery',
+      'Paystack-powered Connection Credits & WhatsApp unlock',
+      '48-hour auto-clearing private inbox & Massage School',
     ],
-    format: 'Full App Access',
+    format: 'Live Web App (Cloudflare Workers)',
   },
   {
     slug: 'primbeav-studio-template',
