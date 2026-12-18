@@ -15,6 +15,8 @@ export interface Project {
   challenge: string;
   approach: string;
   result: string;
+  liveUrl?: string;
+  liveLabel?: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -56,6 +58,8 @@ For the power problem, we made Afia fully offline. It needs internet only once, 
     result: `Small business owners can now account for every sale and know their real position at any time: what they sold, what they made and what needs restocking. Power cuts and bad network no longer stop them from selling or keeping records. It costs ₦15,000 once, with no monthly fees, so even the smallest shop can afford proper records.
 
 We are already planning more for small businesses: an Afia hardware kit (coming soon) and features like staff accounts and credit sales, so Afia can grow as they grow. See it at afiapos.com.`,
+    liveUrl: 'https://afiapos.com',
+    liveLabel: 'Visit Live App ↗',
   },
   {
     slug: 'relaxo',
@@ -84,6 +88,8 @@ We are already planning more for small businesses: an Afia hardware kit (coming 
 • Connection Credits (CC): browsing is free, and users buy non-expiring credits via Paystack to unlock direct chat and WhatsApp in seconds.
 • Privacy by default: inbox messages automatically clear after 48 hours, paired with verified reviews, one-tap reporting, and Relaxxoo Massage School training for therapists.`,
     result: `A fast, mobile-first dark-mode web app running on Cloudflare Workers that brings together nine massage disciplines (Swedish, Deep Tissue, Sports Recovery, Aromatherapy, Hot Stone, Thai Stretch, Reflexology, Prenatal, and Lymphatic Drainage), live hotel availability, and Paystack-powered Connection Credits—while letting therapists and hotels keep 100% of their rates. See it live at relaxxo-app.cephaskris2023.workers.dev.`,
+    liveUrl: 'https://relaxxo-app.cephaskris2023.workers.dev/',
+    liveLabel: 'Open Live App ↗',
   },
   {
     slug: 'townaija',
@@ -112,6 +118,8 @@ We are already planning more for small businesses: an Afia hardware kit (coming 
 • 4-digit start code & live tracking: drivers watch their assigned operator arrive in real time and only share the start code once they confirm the truck plate and loading.
 • Direct pay-on-delivery via cash or bank transfer with zero hidden middleman fees.`,
     result: `A sharp, high-contrast web presence and Android app (v1.3.0, with iOS coming soon) hosted on Cloudflare Workers—giving Abuja drivers fast, transparent roadside towing and giving verified tow operators steady, direct jobs. See it live at tow-naija.cephaskris2023.workers.dev.`,
+    liveUrl: 'https://tow-naija.cephaskris2023.workers.dev/',
+    liveLabel: 'Visit Live Website & App ↗',
   },
   {
     slug: 'jbeauty-studio',
@@ -139,6 +147,8 @@ We are already planning more for small businesses: an Afia hardware kit (coming 
 • Integrated a 24/7 AI Voice Booking assistant right in the hero section so visitors can start a free voice call and book on their own schedule.
 • Structured every service card with transparent duration, style options, favorites, and expandable price lists so clients arrive informed and confident.`,
     result: `A polished, always-on digital flagship at jbeautystudio.com.ng that elevates J Beauty Studio’s brand in Lekki Phase I and turns website visitors into booked 24/7 appointments—whether they prefer browsing the menu or speaking directly to the AI receptionist.`,
+    liveUrl: 'https://jbeautystudio.com.ng/',
+    liveLabel: 'Visit Live Website ↗',
   },
   {
     slug: 'kinetik-web',

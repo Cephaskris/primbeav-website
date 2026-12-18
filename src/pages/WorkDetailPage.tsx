@@ -60,9 +60,17 @@ export function WorkDetailPage() {
                 <p className="type-lead" style={{ color: 'var(--text-secondary)', maxWidth: 520 }}>
                   {project.summary}
                 </p>
-                <span className="type-mono" style={{ color: 'var(--text-muted)' }}>
-                  Scroll •
-                </span>
+                {project.liveUrl ? (
+                  <RolloverButton
+                    label={project.liveLabel || 'Visit Live Project ↗'}
+                    href={project.liveUrl}
+                    variant="light"
+                  />
+                ) : (
+                  <span className="type-mono" style={{ color: 'var(--text-muted)' }}>
+                    Scroll •
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -181,6 +189,39 @@ export function WorkDetailPage() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* Live Project Launch Bar */}
+      {project.liveUrl && (
+        <section style={{ paddingBottom: 72 }}>
+          <div className="container">
+            <Reveal>
+              <div
+                className="hero-panel"
+                style={{
+                  padding: 'clamp(28px, 4vw, 44px)',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 24,
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <span className="eyebrow">Experience it live</span>
+                  <h2 className="type-h3">
+                    Explore {project.title} in action
+                  </h2>
+                </div>
+                <RolloverButton
+                  label={project.liveLabel || 'Visit Live Project ↗'}
+                  href={project.liveUrl}
+                  variant="light"
+                />
+              </div>
+            </Reveal>
           </div>
         </section>
       )}
