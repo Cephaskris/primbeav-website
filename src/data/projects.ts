@@ -33,10 +33,7 @@ export const PROJECTS: Project[] = [
     sector: 'Retail Software · Offline POS · Nigeria',
     services: ['Android App (React Native)', 'Brand & UI Design', 'Website', 'Licensing & Marketing'],
     coverImage: '/Afia-POS-case-study-16x9.png',
-    galleryImages: [
-      'https://framerusercontent.com/images/d8xmnZUFLetWH2eYaUIwjj6TpI.jpg',
-      'https://framerusercontent.com/images/dEMgXdx1FDh7YTALQCLhUvEECg.jpg',
-    ],
+    galleryImages: ['/afiapos-desktop.png', '/afiapos-mobile.png'],
     overview: `Afia POS is a simple point-of-sale app for small businesses in Nigeria: provision stores, pharmacies, boutiques, kiosks and mini-marts. It does three things for them:
 
 • Keeps a clear record of every sale.
