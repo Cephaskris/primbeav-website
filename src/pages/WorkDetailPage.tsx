@@ -11,6 +11,18 @@ export function WorkDetailPage() {
 
   return (
     <div>
+      {/* Back to All Work */}
+      <section style={{ paddingTop: 16 }}>
+        <div className="container">
+          <RolloverButton
+            label="← Back to All Work"
+            to="/work"
+            variant="dark"
+            showDot={false}
+          />
+        </div>
+      </section>
+
       {/* Hero */}
       <section style={{ paddingTop: 16, paddingBottom: 40 }}>
         <div className="container">
@@ -177,8 +189,7 @@ export function WorkDetailPage() {
       <section style={{ padding: '72px 0' }} className="hairline-t">
         <div className="container">
           <Reveal>
-            <Link
-              to={`/work/${nextProject.slug}`}
+            <div
               className="hero-panel"
               style={{
                 padding: 'clamp(32px, 5vw, 56px)',
@@ -191,16 +202,26 @@ export function WorkDetailPage() {
             >
               <div>
                 <span className="eyebrow">Next project</span>
-                <h2 className="type-display-l" style={{ marginTop: 12 }}>
-                  {nextProject.title}
-                </h2>
+                <Link to={`/work/${nextProject.slug}`}>
+                  <h2 className="type-display-l" style={{ marginTop: 12 }}>
+                    {nextProject.title}
+                  </h2>
+                </Link>
               </div>
-              <RolloverButton
-                label="Explore Next Project"
-                to={`/work/${nextProject.slug}`}
-                variant="light"
-              />
-            </Link>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                <RolloverButton
+                  label="← Back to All Work"
+                  to="/work"
+                  variant="dark"
+                  showDot={false}
+                />
+                <RolloverButton
+                  label="Explore Next Project"
+                  to={`/work/${nextProject.slug}`}
+                  variant="light"
+                />
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
