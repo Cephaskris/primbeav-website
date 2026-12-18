@@ -114,30 +114,31 @@ We are already planning more for small businesses: an Afia hardware kit (coming 
     result: `A sharp, high-contrast web presence and Android app (v1.3.0, with iOS coming soon) hosted on Cloudflare Workers—giving Abuja drivers fast, transparent roadside towing and giving verified tow operators steady, direct jobs. See it live at tow-naija.cephaskris2023.workers.dev.`,
   },
   {
-    slug: 'pulse-ads',
+    slug: 'jbeauty-studio',
     number: '04',
-    title: 'Pulse Commercial',
-    categories: ['Ad Videography', 'Content Creation'],
-    tagLine: 'Ad Videography · Social Campaign',
+    title: 'J Beauty Studio',
+    categories: ['Websites', 'AI Automations', 'Digital Design'],
+    tagLine: 'Luxury Salon Website & AI Voice Receptionist · Lagos',
     summary:
-      'A high-energy commercial video ad series crafted to stop the scroll and drive measurable product sales.',
-    client: 'Pulse Retail',
-    year: '2025',
-    sector: 'Consumer Brand · Ad Videography · Paid Social',
-    services: ['Ad Videography', 'Creative Direction', 'Scripting', 'Post-Production'],
-    coverImage: 'https://framerusercontent.com/images/RoOk0pMIGUepiGRzEbHRAUkOyE.jpg',
-    galleryImages: [
-      'https://framerusercontent.com/images/RoOk0pMIGUepiGRzEbHRAUkOyE.jpg',
-      'https://framerusercontent.com/images/1Y0xHaDreQIE0Dw0sISf0dsYFAg.jpg',
-    ],
-    overview:
-      'Pulse Retail wanted fresh, attention-grabbing video ads that could stand out in crowded social feeds and clearly showcase their products in seconds.',
-    challenge:
-      'Previous ad creatives were getting skipped within two seconds, driving up customer acquisition costs.',
-    approach:
-      'We scripted tight visual hooks, shot crisp studio and lifestyle footage, and delivered tailored vertical and widescreen cuts built for paid ad performance.',
-    result:
-      'Higher watch-through rates, stronger brand recall, and a noticeable lift in direct conversions across social campaigns.',
+      'A 24/7 luxury beauty studio website in Lekki Phase I featuring an AI voice receptionist that lets clients check availability and book sessions by voice.',
+    client: 'J Beauty Studio',
+    year: '2026',
+    sector: 'Beauty & Luxury Services · Website & AI Voice · Lagos',
+    services: ['Website Design & Build', 'AI Voice Receptionist', 'Booking Flow', 'Digital Design'],
+    coverImage: '/jbeauty-cover.png',
+    galleryImages: ['/jbeauty-cover.png', '/jbeauty-mobile.png'],
+    overview: `J Beauty Studio is a 24/7 luxury beauty sanctuary in Lekki Phase I, Lagos—serving over 500 happy clients across hair braiding, lash extensions, nails, and makeup. We designed and built their flagship website paired with a live AI Voice Receptionist:
+
+• Instant Voice Booking: clients skip typing and speak directly to the 24/7 AI receptionist to check availability and book sessions.
+• Curated Service Menu & Price Lists: clear Naira pricing and duration estimates for Hair Braiding, Lash Extensions, Nails, Makeup, and more.
+• Mobile-first dark & gold visual identity crafted to reflect international luxury.`,
+    challenge: `Operating 24 hours a day, 7 days a week meant client inquiries arrived at all hours—including late at night when reception staff were busy with in-salon guests. J Beauty Studio needed a website that matched its luxury salon experience while answering questions and booking appointments automatically around the clock.`,
+    approach: `We combined editorial web design with practical AI automation:
+
+• Built a sleek black-and-gold responsive website showcasing the salon’s interior, policies, gallery, testimonials, and interactive service menus.
+• Integrated a 24/7 AI Voice Booking assistant right in the hero section so visitors can start a free voice call and book on their own schedule.
+• Structured every service card with transparent duration, style options, favorites, and expandable price lists so clients arrive informed and confident.`,
+    result: `A polished, always-on digital flagship at jbeautystudio.com.ng that elevates J Beauty Studio’s brand in Lekki Phase I and turns website visitors into booked 24/7 appointments—whether they prefer browsing the menu or speaking directly to the AI receptionist.`,
   },
   {
     slug: 'kinetik-web',
