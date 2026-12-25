@@ -12,6 +12,15 @@ import { ShopPage } from './pages/ShopPage';
 import { ShopDetailPage } from './pages/ShopDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPage, TermsPage } from './pages/LegalPages';
+import { AdminAuthProvider } from './lib/adminAuth';
+import { AdminLoginPage } from './pages/admin/AdminLoginPage';
+import { AdminLayout } from './pages/admin/AdminLayout';
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminLeadDetailPage } from './pages/admin/AdminLeadDetailPage';
+import { AdminInboxPage } from './pages/admin/AdminInboxPage';
+import { AdminFinderPage } from './pages/admin/AdminFinderPage';
+import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
+import { ClientPreviewPage } from './pages/ClientPreviewPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -23,6 +32,35 @@ function ScrollToTop() {
 
 export function App() {
   const location = useLocation();
+  const isPrivateAdmin = location.pathname.startsWith('/admin');
+  const isClientPortal = location.pathname.startsWith('/p/');
+
+  if (isPrivateAdmin) {
+    return (
+      <AdminAuthProvider>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="leads/:id" element={<AdminLeadDetailPage />} />
+            <Route path="inbox" element={<AdminInboxPage />} />
+            <Route path="finder" element={<AdminFinderPage />} />
+            <Route path="settings" element={<AdminSettingsPage />} />
+          </Route>
+          <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
+        </Routes>
+      </AdminAuthProvider>
+    );
+  }
+
+  if (isClientPortal) {
+    return (
+      <Routes>
+        <Route path="/p/:slug" element={<ClientPreviewPage />} />
+      </Routes>
+    );
+  }
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
