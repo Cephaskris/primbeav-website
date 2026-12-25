@@ -1,6 +1,6 @@
 import { action, internalAction, internalMutation, internalQuery, mutation, query } from './_generated/server';
 import { internal } from './_generated/api';
-import { v } from 'convex/values';
+import { ConvexError, v } from 'convex/values';
 import { requireAdmin } from './lib/auth';
 import { computeLeadScore, detectSocialDomain, WebsiteStatus } from './lib/scoring';
 
@@ -273,14 +273,14 @@ async function executePlacesSearch(
 }> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   if (!apiKey) {
-    throw new Error(
-      'GOOGLE_PLACES_API_KEY is not configured in Convex environment variables. Add it in the Convex dashboard or use Load Demo Data in Settings to test.'
+    throw new ConvexError(
+      'GOOGLE_PLACES_API_KEY is not configured in Convex Production environment variables. Add it in the Convex Dashboard (Settings → Environment Variables) or run: npx convex env set --prod GOOGLE_PLACES_API_KEY "YOUR_KEY"'
     );
   }
 
   const usage = await ctx.runQuery(internal.settings.getDailyUsageInternal, {});
   if (usage.placesRequests >= usage.dailyPlacesLimit) {
-    throw new Error(
+    throw new ConvexError(
       `Daily Google Places quota reached (${usage.placesRequests}/${usage.dailyPlacesLimit}). Increase limit in Settings or wait until tomorrow UTC.`
     );
   }
@@ -306,7 +306,7 @@ async function executePlacesSearch(
 
   if (!response.ok) {
     const errText = await response.text();
-    throw new Error(`Google Places API error (${response.status}): ${errText.slice(0, 240)}`);
+    throw new ConvexError(`Google Places API error (${response.status}): ${errText.slice(0, 240)}`);
   }
 
   const data = (await response.json()) as { places?: GooglePlaceResult[] };

@@ -60,7 +60,13 @@ export function AdminFinderPage() {
         `Found ${res.discovered} businesses — added ${res.inserted} new audited leads (${res.skippedDuplicates} duplicates skipped). Quota: ${res.placesUsedToday}/${res.dailyPlacesLimit}.`
       );
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Search failed.');
+      const msg =
+        err && typeof err === 'object' && 'data' in err && typeof err.data === 'string'
+          ? err.data
+          : err instanceof Error
+            ? err.message
+            : 'Search failed.';
+      setErrorMsg(msg);
     } finally {
       setRunning(false);
     }
@@ -88,7 +94,13 @@ export function AdminFinderPage() {
         `"${job.niche} in ${job.city}" complete: ${res.inserted} new leads added (${res.skippedDuplicates} duplicates skipped).`
       );
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Job failed.');
+      const msg =
+        err && typeof err === 'object' && 'data' in err && typeof err.data === 'string'
+          ? err.data
+          : err instanceof Error
+            ? err.message
+            : 'Job failed.';
+      setErrorMsg(msg);
     } finally {
       setRunningJobId(null);
     }
