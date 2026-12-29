@@ -222,19 +222,11 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
 
       {/* Main Split Area */}
       <div className="portal-body">
-        {/* Preview Canvas */}
+        {/* Preview Canvas (hidden on mobile while full-screen chat is open so iframe never widens iOS viewport) */}
         <div
+          className={`portal-canvas-wrap${chatOpen ? ' portal-canvas-hidden-mobile' : ''}`}
           style={{
-            flex: 1,
-            minWidth: 0,
-            backgroundColor: '#050506',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
             padding: viewport === 'mobile' ? '20px 12px' : 0,
-            overflow: 'hidden',
-            position: 'relative',
           }}
         >
           <PreviewCanvas preview={preview} viewport={viewport} />
@@ -319,18 +311,22 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
             <div
               style={{
                 flex: 1,
+                minHeight: 0,
                 overflowY: 'auto',
-                padding: 16,
+                overflowX: 'hidden',
+                padding: '14px 14px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 12,
+                WebkitOverflowScrolling: 'touch',
               }}
             >
               {/* Automatic Welcome Message */}
               <div
                 style={{
                   alignSelf: 'flex-start',
-                  maxWidth: '90%',
+                  maxWidth: '92%',
+                  minWidth: 0,
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 4,
@@ -345,6 +341,8 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
                     fontSize: 13.5,
                     lineHeight: 1.5,
                     color: 'var(--text-near-white)',
+                    wordBreak: 'break-word',
+                    overflowWrap: 'anywhere',
                   }}
                 >
                   Hi {preview.businessName} team! I&apos;m {preview.ownerName} from{' '}
@@ -386,6 +384,8 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
                         fontSize: 13.5,
                         lineHeight: 1.5,
                         whiteSpace: 'pre-wrap',
+                        wordBreak: 'break-word',
+                        overflowWrap: 'anywhere',
                         fontWeight: isClient ? 500 : 400,
                       }}
                     >

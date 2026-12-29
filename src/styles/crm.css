@@ -261,6 +261,20 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.portal-canvas-wrap {
+  flex: 1;
+  min-width: 0;
+  background-color: #050506;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
 }
 
 .portal-mobile-fab {
@@ -285,12 +299,19 @@
     font-size: 13px;
   }
 
+  .portal-canvas-wrap.portal-canvas-hidden-mobile {
+    display: none;
+  }
+
   .portal-chat-panel {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     width: 100%;
-    height: 100vh;
-    height: 100dvh;
+    max-width: 100%;
+    height: auto;
     z-index: 100;
     border-left: none;
     background-color: var(--bg-obsidian);
@@ -298,6 +319,8 @@
 
   .portal-chat-input {
     font-size: 16px !important;
+    min-width: 0;
+    flex: 1;
   }
 
   .portal-mobile-fab {
