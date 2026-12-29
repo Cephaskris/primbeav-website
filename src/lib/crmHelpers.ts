@@ -53,13 +53,19 @@ export function getPreviewUrl(slug: string): string {
 }
 
 export function buildAntigravityBrief(lead: Lead): string {
+  const folderSlug =
+    lead.businessName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'client-site';
+
   const issuesText =
     lead.auditIssues.length > 0
       ? lead.auditIssues.map((i) => `- ${i}`).join('\n')
       : '- No existing website issues logged';
 
   return [
-    `Build a single-file, self-contained HTML/CSS/JS sample website for "${lead.businessName}".`,
+    `Build a standalone HTML, CSS, and JavaScript website for "${lead.businessName}" inside the folder \`build-templates/${folderSlug}/\`.`,
     '',
     'Business Details:',
     `- Business Name: ${lead.businessName}`,
@@ -76,10 +82,11 @@ export function buildAntigravityBrief(lead: Lead): string {
     'Issues to Fix / Opportunity:',
     issuesText,
     '',
-    'Design Requirements:',
-    '- Output ONE complete, production-ready index.html file with embedded CSS and minimal JS (no external build step required).',
+    'Folder & Output Requirements:',
+    `- Create \`build-templates/${folderSlug}/index.html\`, \`build-templates/${folderSlug}/styles.css\`, and \`build-templates/${folderSlug}/script.js\` using relative paths (\`./styles.css\`, \`./script.js\`) so the folder can be extracted and hosted anywhere.`,
+    `- After building, run \`npm run template:bundle -- ${folderSlug}\` to generate \`build-templates/${folderSlug}/_preview.html\` for uploading into the Primbeav CRM client preview portal.`,
     '- Mobile-first responsive layout with proper viewport meta tag, fast load, and clear tap-to-call + booking/quote CTA above the fold.',
-    '- Tailored hero headline, trust bar highlighting their Google rating/reviews, 3-6 core services for their niche, customer review cards, service area section, and contact/quote form.',
+    '- Tailored hero headline, trust bar highlighting their Google rating/reviews, 3-6 core services for their niche, customer review cards, service area section, and interactive contact/quote form.',
     '- Premium, modern aesthetic tailored to their local industry (not generic template copy).',
   ]
     .filter(Boolean)

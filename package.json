@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "rm -rf dist && tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "template:list": "node scripts/template.mjs list",
+    "template:new": "node scripts/template.mjs new",
+    "template:bundle": "node scripts/template.mjs bundle",
+    "template:export": "node scripts/template.mjs export"
   },
   "keywords": [],
   "author": "",

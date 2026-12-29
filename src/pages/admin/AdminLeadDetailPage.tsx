@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Code2,
   Copy,
+  Download,
   ExternalLink,
   Globe,
   AtSign,
@@ -617,6 +618,23 @@ export function AdminLeadDetailPage() {
             >
               <ExternalLink size={14} /> Open Portal
             </a>
+            {sampleHtml.trim() && (
+              <button
+                type="button"
+                className="crm-btn"
+                onClick={() => {
+                  const blob = new Blob([sampleHtml], { type: 'text/html;charset=utf-8' });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `${lead.previewSlug}.html`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                }}
+              >
+                <Download size={14} /> Download HTML
+              </button>
+            )}
           </div>
 
           <div
