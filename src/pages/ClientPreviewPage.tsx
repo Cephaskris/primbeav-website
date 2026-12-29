@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useMutation, useQuery } from 'convex/react';
 import {
+  ArrowLeft,
   ExternalLink,
   Maximize2,
   MessageSquare,
@@ -11,7 +12,6 @@ import {
   Smartphone,
   Sparkles,
   Video,
-  X,
 } from 'lucide-react';
 import { convexApi, PublicPreview } from '../lib/convexApi';
 import { isConvexConfigured } from '../lib/convexClient';
@@ -106,48 +106,26 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
   return (
     <div className="portal-shell">
       {/* Top Bar */}
-      <header
-        style={{
-          minHeight: 64,
-          padding: '10px 18px',
-          borderBottom: '1px solid var(--border-hairline)',
-          backgroundColor: 'rgba(9, 9, 10, 0.94)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-          flexWrap: 'wrap',
-          zIndex: 40,
-        }}
-      >
+      <header className="portal-header">
         {/* Left: Brand & Client Title */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+        <div className="portal-header-left">
           <img
             src="/logo.svg"
             alt={preview.brandName}
-            style={{ height: 28, width: 'auto', display: 'block', flexShrink: 0 }}
+            style={{ height: 26, width: 'auto', display: 'block', flexShrink: 0 }}
           />
-          <div style={{ minWidth: 0 }}>
-            <div
-              style={{
-                fontSize: 14,
-                fontWeight: 600,
-                color: 'var(--text-white)',
-                whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-              }}
-            >
-              Website Preview prepared for {preview.businessName}
+          <div className="portal-title-wrap">
+            <div className="portal-title">
+              {preview.businessName}
             </div>
             <div className="type-mono" style={{ fontSize: 10, color: 'var(--text-muted)' }}>
-              by {preview.brandName}
+              Preview by {preview.brandName}
             </div>
           </div>
         </div>
 
-        {/* Center: Viewport & Fullscreen Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        {/* Center: Desktop / Mobile & Fullscreen Controls (desktop only) */}
+        <div className="portal-header-center">
           <div
             style={{
               display: 'inline-flex',
@@ -196,23 +174,24 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
             title={fullscreen ? 'Exit Fullscreen' : 'Fullscreen Preview'}
           >
             {fullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-            <span className="portal-hide-sm">{fullscreen ? 'Exit' : 'Fullscreen'}</span>
+            <span>{fullscreen ? 'Exit' : 'Fullscreen'}</span>
           </button>
         </div>
 
         {/* Right: Claim Price + Book Zoom + Chat Toggle */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <div className="portal-header-right">
           <span
             className="crm-badge"
             style={{
               backgroundColor: 'rgba(255, 188, 0, 0.14)',
               color: 'var(--brand-yellow)',
               border: '1px solid rgba(255, 188, 0, 0.35)',
-              padding: '6px 11px',
+              padding: '5px 9px',
+              fontSize: 11,
             }}
             title={preview.offerNotes || 'Claim this website ready to launch'}
           >
-            Claim: {preview.offerPrice}
+            {preview.offerPrice}
           </span>
 
           {preview.defaultZoomUrl && (
@@ -220,9 +199,9 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
               href={preview.defaultZoomUrl}
               target="_blank"
               rel="noreferrer"
-              className="crm-btn crm-btn-sm"
+              className="crm-btn crm-btn-sm portal-hide-mobile"
             >
-              <Video size={13} /> Book Zoom Call
+              <Video size={13} /> Book Zoom
             </a>
           )}
 
@@ -235,7 +214,8 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
             }}
           >
             <MessageSquare size={13} />
-            Chat with {preview.ownerName.split(' ')[0]}
+            <span>Chat</span>
+            <span className="portal-hide-mobile">with {preview.ownerName.split(' ')[0]}</span>
           </button>
         </div>
       </header>
@@ -266,16 +246,18 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
             {/* Chat Header */}
             <div
               style={{
-                padding: '14px 16px',
+                padding: 'max(14px, env(safe-area-inset-top)) 16px 14px',
                 borderBottom: '1px solid var(--border-hairline)',
+                backgroundColor: 'var(--surface-card)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 10,
+                flexShrink: 0,
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-white)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-white)' }}>
                     {preview.ownerName}
                   </div>
                   <div style={{ fontSize: 12, color: '#34d399', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -295,9 +277,10 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
                   type="button"
                   className="crm-btn crm-btn-sm"
                   onClick={() => setChatOpen(false)}
-                  aria-label="Close chat"
+                  aria-label="Back to website preview"
                 >
-                  <X size={13} />
+                  <ArrowLeft size={13} />
+                  <span>Preview</span>
                 </button>
               </div>
 
@@ -462,11 +445,13 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
             <form
               onSubmit={handleSend}
               style={{
-                padding: 12,
+                padding: '12px 14px max(12px, env(safe-area-inset-bottom))',
                 borderTop: '1px solid var(--border-hairline)',
+                backgroundColor: 'var(--surface-card)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 8,
+                flexShrink: 0,
               }}
             >
               {sendError && (
@@ -474,8 +459,8 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
               )}
               <div style={{ display: 'flex', gap: 8 }}>
                 <input
-                  className="crm-input"
-                  placeholder="Write a message to Cephas…"
+                  className="crm-input portal-chat-input"
+                  placeholder={`Message ${preview.ownerName.split(' ')[0]}…`}
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                 />
@@ -483,22 +468,31 @@ function ClientPreviewPortalInner({ slug }: { slug: string }) {
                   type="submit"
                   className="crm-btn crm-btn-primary"
                   disabled={sending || !draft.trim()}
-                  style={{ padding: '10px 14px' }}
+                  style={{ padding: '10px 14px', flexShrink: 0 }}
                   aria-label="Send message"
                 >
-                  <Send size={14} />
+                  <Send size={15} />
                 </button>
               </div>
             </form>
           </aside>
         )}
-      </div>
 
-      <style>{`
-        @media (max-width: 640px) {
-          .portal-hide-sm { display: none; }
-        }
-      `}</style>
+        {/* Mobile Floating Chat Button when chat is closed */}
+        {!chatOpen && (
+          <button
+            type="button"
+            className="portal-mobile-fab"
+            onClick={() => {
+              setFullscreen(false);
+              setChatOpen(true);
+            }}
+          >
+            <MessageSquare size={15} />
+            <span>Chat with {preview.ownerName.split(' ')[0]}</span>
+          </button>
+        )}
+      </div>
     </div>
   );
 }
