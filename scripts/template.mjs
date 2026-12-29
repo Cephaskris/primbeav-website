@@ -101,6 +101,61 @@ function bundleTemplate(slug) {
     }
   );
 
+  // Inline local image assets (./assets/...) as deduplicated data URIs so _preview.html stays lightweight in /p/[slug]
+  const mimeMap = {
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.png': 'image/png',
+    '.webp': 'image/webp',
+    '.svg': 'image/svg+xml',
+  };
+
+  const assetCache = new Map();
+  const seenAssets = new Set();
+  let hasDuplicates = false;
+
+  const getDataUri = (relPath) => {
+    if (assetCache.has(relPath)) return assetCache.get(relPath);
+    const assetPath = path.join(targetDir, relPath);
+    if (!fs.existsSync(assetPath)) return null;
+    const ext = path.extname(assetPath).toLowerCase();
+    const mime = mimeMap[ext];
+    if (!mime) return null;
+    const uri = `data:${mime};base64,${fs.readFileSync(assetPath).toString('base64')}`;
+    assetCache.set(relPath, uri);
+    return uri;
+  };
+
+  html = html.replace(
+    /(src|href)=["'](?:\.\/)?(assets\/[^"']+)["']/gi,
+    (match, attr, relPath) => {
+      const uri = getDataUri(relPath);
+      if (!uri) return match;
+      if (attr.toLowerCase() === 'src') {
+        if (!seenAssets.has(relPath)) {
+          seenAssets.add(relPath);
+          return `data-asset-key="${relPath}" src="${uri}"`;
+        }
+        hasDuplicates = true;
+        return `data-asset-ref="${relPath}" src=""`;
+      }
+      return `${attr}="${uri}"`;
+    }
+  );
+
+  html = html.replace(
+    /url\(["']?(?:\.\/)?(assets\/[^"')]+)["']?\)/gi,
+    (match, relPath) => {
+      const uri = getDataUri(relPath);
+      return uri ? `url("${uri}")` : match;
+    }
+  );
+
+  if (hasDuplicates) {
+    const hydrateScript = `<script>(function(){document.querySelectorAll('[data-asset-ref]').forEach(function(el){var k=el.getAttribute('data-asset-ref');var srcEl=document.querySelector('[data-asset-key="'+k+'"]');if(srcEl)el.setAttribute('src',srcEl.getAttribute('src'));});})();</script>`;
+    html = html.replace('</body>', `${hydrateScript}\n</body>`);
+  }
+
   const outPath = path.join(targetDir, '_preview.html');
   fs.writeFileSync(outPath, html, 'utf8');
   console.log(`Bundled single-file preview: build-templates/${slug}/_preview.html`);

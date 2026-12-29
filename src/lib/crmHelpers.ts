@@ -129,16 +129,50 @@ export function buildOutreachMessage(lead: Lead, settings: CrmSettings | undefin
     .split('{{auditSummary}}').join(auditSummary);
 }
 
-export function cleanPhoneForWhatsApp(phone: string | undefined, country: CountryCode): string {
+export function formatInternationalPhone(
+  phone: string | undefined,
+  country: CountryCode
+): string {
   if (!phone) return '';
-  let digits = phone.replace(/[^0-9]/g, '');
-  if (!digits) return '';
-  if (country === 'US' && digits.length === 10) {
-    digits = `1${digits}`;
-  } else if (country === 'UK' && digits.startsWith('0')) {
-    digits = `44${digits.slice(1)}`;
+  let cleaned = phone.trim();
+  if (!cleaned) return '';
+
+  // Remove optional "(0)" trunk prefix after country code, e.g. "+44 (0) 161 635 0446"
+  cleaned = cleaned.replace(/\(\s*0\s*\)/g, '');
+
+  // Convert leading "00" international prefix to "+"
+  if (cleaned.startsWith('00')) {
+    cleaned = `+${cleaned.slice(2)}`;
   }
-  return digits;
+
+  const hasPlus = cleaned.startsWith('+');
+  const digits = cleaned.replace(/[^0-9]/g, '');
+  if (!digits) return '';
+
+  if (hasPlus) {
+    return `+${digits}`;
+  }
+
+  if (country === 'UK') {
+    if (digits.startsWith('44') && digits.length >= 11) {
+      return `+${digits}`;
+    }
+    if (digits.startsWith('0')) {
+      return `+44${digits.slice(1)}`;
+    }
+    return `+44${digits}`;
+  }
+
+  // US (+1)
+  if (digits.startsWith('1') && digits.length === 11) {
+    return `+${digits}`;
+  }
+  return `+1${digits}`;
+}
+
+export function cleanPhoneForWhatsApp(phone: string | undefined, country: CountryCode): string {
+  const e164 = formatInternationalPhone(phone, country);
+  return e164 ? e164.replace(/^\+/, '') : '';
 }
 
 export function formatRelativeTime(ts: number | undefined): string {

@@ -30,6 +30,7 @@ import {
   buildOutreachMessage,
   cleanPhoneForWhatsApp,
   formatDateTimeInput,
+  formatInternationalPhone,
   formatRelativeTime,
   getPreviewUrl,
   PIPELINE_STAGES,
@@ -139,7 +140,9 @@ export function AdminLeadDetailPage() {
 
   const statusMeta = WEBSITE_STATUS_META[lead.websiteStatus];
   const previewLink = getPreviewUrl(lead.previewSlug);
+  const intlPhone = formatInternationalPhone(lead.phone, lead.country);
   const waPhone = cleanPhoneForWhatsApp(lead.phone, lead.country);
+  const countryDialCode = lead.country === 'UK' ? '+44' : '+1';
   const igSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(
     `site:instagram.com "${lead.businessName}" ${lead.city}`
   )}`;
@@ -381,8 +384,8 @@ export function AdminLeadDetailPage() {
           }}
         >
           {lead.phone && (
-            <a href={`tel:${lead.phone}`} className="crm-btn crm-btn-sm">
-              <Phone size={13} /> {lead.phone}
+            <a href={`tel:${intlPhone}`} className="crm-btn crm-btn-sm">
+              <Phone size={13} /> {intlPhone || lead.phone}
             </a>
           )}
           {lead.rating && (
@@ -700,7 +703,7 @@ export function AdminLeadDetailPage() {
                   window.open(waUrl, '_blank', 'noopener,noreferrer');
                 }}
               >
-                <MessageCircle size={13} /> Copy + Open WhatsApp
+                <MessageCircle size={13} /> Copy + WhatsApp ({intlPhone || countryDialCode})
               </button>
 
               <button
@@ -708,11 +711,11 @@ export function AdminLeadDetailPage() {
                 className="crm-btn crm-btn-sm"
                 onClick={async () => {
                   await copyText('sms', outreachText, 'Message copied — opening SMS');
-                  const smsHref = `sms:${lead.phone ? lead.phone.replace(/[^+0-9]/g, '') : ''}?&body=${encodeURIComponent(outreachText)}`;
+                  const smsHref = `sms:${intlPhone}?&body=${encodeURIComponent(outreachText)}`;
                   window.location.href = smsHref;
                 }}
               >
-                <Send size={13} /> Copy + Open SMS
+                <Send size={13} /> Copy + SMS ({intlPhone || countryDialCode})
               </button>
 
               <a
